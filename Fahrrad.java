@@ -129,6 +129,18 @@ public class Fahrrad
     
     public String toString()
     {
-        return marke + " Fahrrad: " + gaenge + " Gaenge - " + elektrisch;
+        if(elektrisch == true)
+        {
+            return " Fahrrad: " + marke + " - " + gaenge + " Gaenge - elektrisch";
+        }
+        else
+        {
+            return " Fahrrad: " + marke + " - " + gaenge + " Gaenge - ohne Motor";
+        }
+    }
+    
+    public void printFahrrad()
+    {
+        System.out.println(toString());
     }
 }

@@ -3,54 +3,78 @@ public class Fahrrad
     private String marke;
     private int gaenge;
     private boolean elektrisch;
+    private boolean gefedert;
+    private int preis;
     
-    public Fahrrad(String marke, int gaenge, boolean elektrisch)
+    /*│ + Fahrrad(neuMarke, neuElektrisch, neuGefedert, neuGaenge, neuPreis)                                  │
+│ + Fahrrad(neuMarke, neuElektrisch, neuGaenge)                                                         │
+│ + Fahrrad(neuMarke, neuElektrisch)                                                                    │
+│ + Fahrrad(neuMarke, neuGefedert, neuGaenge)                                                           │
+│ + Fahrrad(neuMarke, neuGaenge, neuGefedert)                                                           │
+│ + Fahrrad(neuMarke)                                                                                   │
+│ + Fahrrad()      */
+
+    public Fahrrad( String marke,
+                    boolean elektrisch,
+                    boolean gefedert,
+                    int gaenge,
+                    int preis)       
     {
         setMarke(marke);
-        setGaenge(gaenge);
         setElektrisch(elektrisch);
+        setGefedert(gefedert);
+        setGaenge(gaenge);
+        setPreis(preis);
     }
     
-    public Fahrrad(String marke, int gaenge)
+    public Fahrrad( String marke,
+                    boolean elektrisch,
+                    int gaenge)       
     {
         setMarke(marke);
+        setElektrisch(elektrisch);
+        setGefedert(false);
         setGaenge(gaenge);
+        setPreis(250);
+    }
+    
+    public Fahrrad( String marke,
+                    boolean elektrisch)       
+    {
+        setMarke(marke);
+        setElektrisch(elektrisch);
+        setGefedert(false);
+        setGaenge(1);
+        setPreis(250);
+    }
+    
+    public Fahrrad( String marke,
+                    int gaenge,
+                    boolean gefedert)       
+    {
+        setMarke(marke);
         setElektrisch(false);
+        setGefedert(gefedert);
+        setGaenge(gaenge);
+        setPreis(250);
     }
     
-    public Fahrrad(String marke, boolean elektrisch)
+    public Fahrrad( String marke)       
     {
         setMarke(marke);
-        setGaenge(0);
-        setElektrisch(elektrisch);
+        setElektrisch(false);
+        setGefedert(false);
+        setGaenge(1);
+        setPreis(250);
     }
     
-    public Fahrrad(int gaenge, boolean elektrisch)
+    public Fahrrad()       
     {
         setMarke("UNKN");
-        setGaenge(gaenge);
-        setElektrisch(elektrisch);
-    }
-    
-    public Fahrrad(String marke)
-    {
-        setMarke(marke);
-        setGaenge(0);
         setElektrisch(false);
-    }
-    
-    public Fahrrad(int gaenge)
-    {
-        setMarke("UNKN");
-        setGaenge(gaenge);
-        setElektrisch(false);
-    }
-    
-    public Fahrrad(boolean elektrisch)
-    {
-        setMarke("UNKN");
-        setGaenge(0);
-        setElektrisch(elektrisch);
+        setGefedert(false);
+        setGaenge(1);
+        setPreis(250);
     }
     
     public void setMarke(String marke)
@@ -68,6 +92,16 @@ public class Fahrrad
         this.elektrisch = elektrisch;
     }
     
+    public void setGefedert(boolean gefedert)
+    {
+        this.gefedert = gefedert;
+    }
+    
+    public void setPreis(int preis)
+    {
+        this.preis = preis;
+    }
+    
     public String getMarke()
     {
         return marke;
@@ -81,6 +115,16 @@ public class Fahrrad
     public boolean getElektrisch()
     {
         return elektrisch;
+    }
+    
+    public boolean getGefedert()
+    {
+        return gefedert;
+    }
+    
+    public int getPreis()
+    {
+        return preis;
     }
     
     public String toString()

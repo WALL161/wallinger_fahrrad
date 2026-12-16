@@ -32,6 +32,27 @@ public class Fahrrad
         setElektrisch(elektrisch);
     }
     
+    public Fahrrad(String marke)
+    {
+        setMarke(marke);
+        setGaenge(0);
+        setElektrisch(false);
+    }
+    
+    public Fahrrad(int gaenge)
+    {
+        setMarke("UNKN");
+        setGaenge(gaenge);
+        setElektrisch(false);
+    }
+    
+    public Fahrrad(boolean elektrisch)
+    {
+        setMarke("UNKN");
+        setGaenge(0);
+        setElektrisch(elektrisch);
+    }
+    
     public void setMarke(String marke)
     {
         this.marke = marke;
@@ -60,5 +81,10 @@ public class Fahrrad
     public boolean getElektrisch()
     {
         return elektrisch;
+    }
+    
+    public String toString()
+    {
+        return marke + " Fahrrad: " + gaenge + " Gaenge - " + elektrisch;
     }
 }
